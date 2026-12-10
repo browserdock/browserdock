@@ -21,7 +21,7 @@ curl -fsSL https://codeload.github.com/browserdock/browserdock/tar.gz/refs/heads
 cd "$work_dir/source"
 npm ci --include=dev --ignore-scripts
 npm run build
-npm pack --pack-destination "$work_dir" >/dev/null
+npm pack --silent --pack-destination "$work_dir" >/dev/null
 package_archive=$(find "$work_dir" -maxdepth 1 -name 'browserdock-*.tgz' -print -quit)
 if [ -z "$package_archive" ]; then
   printf '%s\n' "Could not create the browserdock install package." >&2
