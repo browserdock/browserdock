@@ -29,7 +29,11 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Installing build dependencies failed (npm exited $LASTEXITCODE)." }
     & npm run build
     if ($LASTEXITCODE -ne 0) { throw "Building browserdock failed (npm exited $LASTEXITCODE)." }
-    & npm install --global --ignore-scripts $source
+    & npm pack --pack-destination $work
+    if ($LASTEXITCODE -ne 0) { throw "Packaging browserdock failed (npm exited $LASTEXITCODE)." }
+    $packageArchive = Get-ChildItem -Path $work -Filter "browserdock-*.tgz" | Select-Object -First 1
+    if (-not $packageArchive) { throw "Could not create the browserdock install package." }
+    & npm install --global --ignore-scripts $packageArchive.FullName
     if ($LASTEXITCODE -ne 0) { throw "Installing browserdock failed (npm exited $LASTEXITCODE)." }
 } finally {
     if ((Get-Location).Path -eq $source) { Pop-Location }
