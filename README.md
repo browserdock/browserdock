@@ -1,15 +1,18 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/logo-on-dark.svg">
-    <img src="brand/logo.svg" alt="browserdock" height="56">
-  </picture>
+  <a href="https://browserdock.io"><img src="brand/social/share-card.png" alt="browserdock: self-hosted browsers for AI agents" width="960"></a>
 </p>
 
 <p align="center">
   <a href="https://browserdock.io">Website</a> ·
   <a href="docs/getting-started.md">Docs</a> ·
   <a href="docs/browserbase.md">Browserbase compatibility</a> ·
+  <a href="https://github.com/browserdock/browserdock/issues">Issues</a> ·
   <a href="https://buymeacoffee.com/jessin">Buy me a coffee</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/browserdock/browserdock/actions/workflows/ci.yml"><img src="https://github.com/browserdock/browserdock/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-FFB020.svg" alt="MIT license"></a>
 </p>
 
 Open-source browser infrastructure for AI agents. Run real Chromium sessions on your laptop or your own servers, drive them over MCP, the CLI, Playwright, Puppeteer or Selenium, and watch every one live.
@@ -34,7 +37,7 @@ curl -fsSL https://browserdock.io/install.sh | sh
 browserdock --open
 ```
 
-This downloads the official installer from browserdock.io, which installs the CLI from this public GitHub repository. It needs Node.js 20+ and npm. Windows users can download [install.ps1](https://browserdock.io/install.ps1). To inspect the installer first, download [install.sh](https://browserdock.io/install.sh) or [install.ps1](https://browserdock.io/install.ps1) before running it.
+This downloads the official installer from browserdock.io, which builds the CLI from this public GitHub repository. It needs Node.js 20+. Windows users can download [install.ps1](https://browserdock.io/install.ps1). To inspect the installer first, download [install.sh](https://browserdock.io/install.sh) or [install.ps1](https://browserdock.io/install.ps1) before running it.
 
 `browserdock --open` starts the server at `http://127.0.0.1:9700` and opens the app. browserdock uses Playwright's Chromium if installed (`browserdock install`), otherwise Chrome, Chromium, Edge or Brave.
 

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#EEF1F4"/>
+  <path d="M0 0h1200v630H0z" fill="url(#grid)" opacity=".44"/>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#AEB7C0"/>
+    </pattern>
+  </defs>
+  <rect x="56" y="48" width="1088" height="534" rx="22" fill="none" stroke="#D9DFE5"/>
+  <g transform="translate(84 76)">
+    <rect width="58" height="58" rx="14" fill="#0D1014"/>
+    <g transform="translate(5 4) scale(.76)">
+      <path fill="#F4F6F8" fill-rule="evenodd" d="M14 6h5a3 3 0 0 1 3 3v12h21a11 11 0 0 1 11 11v14a11 11 0 0 1-11 11H14a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3ZM25 34a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h17a3 3 0 0 0 3-3v-8a3 3 0 0 0-3-3Z"/>
+      <circle cx="44" cy="27.5" r="4.1" fill="#FFB020"/>
+    </g>
+    <text x="76" y="42" fill="#0D1014" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="-1.8">browserdock</text>
+  </g>
+  <circle cx="93" cy="181" r="5" fill="#FFB020"/>
+  <text x="110" y="187" fill="#59636E" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="2.1">OPEN SOURCE · SELF-HOSTED</text>
+  <text x="84" y="281" fill="#0D1014" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="700" letter-spacing="-3.1">Real browsers for</text>
+  <text x="84" y="359" fill="#0D1014" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="700" letter-spacing="-3.1">AI agents.</text>
+  <text x="86" y="410" fill="#59636E" font-family="Arial, Helvetica, sans-serif" font-size="21">Run them on your machine. Watch every move.</text>
+  <g transform="translate(84 476)">
+    <rect width="82" height="30" rx="15" fill="#DDE3E8"/>
+    <text x="41" y="20" text-anchor="middle" fill="#25303A" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="1">MCP</text>
+    <rect x="92" width="144" height="30" rx="15" fill="#DDE3E8"/>
+    <text x="164" y="20" text-anchor="middle" fill="#25303A" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing=".5">BROWSERBASE API</text>
+    <rect x="246" width="118" height="30" rx="15" fill="#DDE3E8"/>
+    <text x="305" y="20" text-anchor="middle" fill="#25303A" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing=".7">PLAYWRIGHT</text>
+  </g>
+  <text x="84" y="548" fill="#59636E" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="1.1">BROWSERDOCK.IO</text>
+  <g transform="translate(635 143)">
+    <rect width="482" height="326" rx="18" fill="#0D1014"/>
+    <rect x="1" y="1" width="480" height="48" rx="17" fill="#171D23"/>
+    <path d="M1 48h480" stroke="#2A333C"/>
+    <circle cx="24" cy="25" r="5" fill="#FF745B"/>
+    <circle cx="43" cy="25" r="5" fill="#FFCA6A"/>
+    <circle cx="62" cy="25" r="5" fill="#7BC69A"/>
+    <rect x="92" y="13" width="254" height="24" rx="7" fill="#0D1014" stroke="#2A333C"/>
+    <text x="108" y="29" fill="#AAB4BE" font-family="Arial, Helvetica, sans-serif" font-size="11">shop.example/checkout</text>
+    <rect x="18" y="67" width="287" height="240" rx="10" fill="#F7F8F9"/>
+    <rect x="34" y="84" width="132" height="12" rx="6" fill="#242D36"/>
+    <rect x="34" y="105" width="204" height="7" rx="3.5" fill="#CFD5DA"/>
+    <rect x="34" y="119" width="174" height="7" rx="3.5" fill="#CFD5DA"/>
+    <rect x="34" y="149" width="255" height="66" rx="8" fill="#E6EBEF"/>
+    <rect x="48" y="164" width="102" height="8" rx="4" fill="#8D9AA5"/>
+    <rect x="48" y="181" width="182" height="7" rx="3.5" fill="#B9C2CA"/>
+    <rect x="34" y="231" width="109" height="36" rx="7" fill="#FFB020"/>
+    <text x="88" y="254" text-anchor="middle" fill="#0D1014" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">Place order</text>
+    <rect x="321" y="67" width="143" height="240" rx="10" fill="#171D23"/>
+    <text x="337" y="92" fill="#F4F6F8" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700">LIVE ACTIVITY</text>
+    <circle cx="341" cy="122" r="4" fill="#FFB020"/>
+    <text x="353" y="126" fill="#E2E7EB" font-family="Arial, Helvetica, sans-serif" font-size="10">Page loaded</text>
+    <circle cx="341" cy="153" r="4" fill="#FFB020"/>
+    <text x="353" y="157" fill="#E2E7EB" font-family="Arial, Helvetica, sans-serif" font-size="10">Clicked checkout</text>
+    <circle cx="341" cy="184" r="4" fill="#FFB020"/>
+    <text x="353" y="188" fill="#E2E7EB" font-family="Arial, Helvetica, sans-serif" font-size="10">Filled address</text>
+    <rect x="337" y="213" width="111" height="42" rx="7" fill="#222B33"/>
+    <text x="347" y="230" fill="#AAB4BE" font-family="Arial, Helvetica, sans-serif" font-size="9">agent · session 04</text>
+    <text x="347" y="245" fill="#F4F6F8" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700">in control</text>
+    <rect x="337" y="270" width="84" height="5" rx="2.5" fill="#323D47"/>
+    <rect x="337" y="282" width="104" height="5" rx="2.5" fill="#323D47"/>
+  </g>
+  <path d="M607 144v326" stroke="#FFB020" stroke-width="3"/>
+</svg>

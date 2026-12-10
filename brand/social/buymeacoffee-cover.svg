@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="400" viewBox="0 0 1600 400">
+  <rect width="1600" height="400" fill="#EEF1F4"/>
+  <path d="M0 0h1600v400H0z" fill="url(#grid)" opacity=".35"/>
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#AEB7C0"/>
+    </pattern>
+  </defs>
+  <path d="M0 352h1600" stroke="#D6DDE3"/>
+  <path d="M0 352h226" stroke="#FFB020" stroke-width="4"/>
+  <g transform="translate(92 92)">
+    <rect width="58" height="58" rx="14" fill="#0D1014"/>
+    <g transform="translate(5 4) scale(.76)">
+      <path fill="#F4F6F8" fill-rule="evenodd" d="M14 6h5a3 3 0 0 1 3 3v12h21a11 11 0 0 1 11 11v14a11 11 0 0 1-11 11H14a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3ZM25 34a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h17a3 3 0 0 0 3-3v-8a3 3 0 0 0-3-3Z"/>
+      <circle cx="44" cy="27.5" r="4.1" fill="#FFB020"/>
+    </g>
+    <text x="76" y="42" fill="#0D1014" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="-1.8">browserdock</text>
+  </g>
+  <circle cx="101" cy="202" r="5" fill="#FFB020"/>
+  <text x="118" y="208" fill="#59636E" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="2">OPEN-SOURCE BROWSER TOOLS</text>
+  <text x="92" y="273" fill="#0D1014" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.7">Keep browserdock independent.</text>
+  <text x="95" y="315" fill="#59636E" font-family="Arial, Helvetica, sans-serif" font-size="20">Your support helps build browsers that stay on your own machines.</text>
+  <g transform="translate(1220 82)">
+    <rect width="258" height="220" rx="22" fill="#0D1014"/>
+    <path d="M1 49h256" stroke="#303A43"/>
+    <circle cx="22" cy="25" r="5" fill="#FF745B"/>
+    <circle cx="41" cy="25" r="5" fill="#FFCA6A"/>
+    <circle cx="60" cy="25" r="5" fill="#7BC69A"/>
+    <rect x="89" y="14" width="119" height="22" rx="6" fill="#171D23"/>
+    <path d="M112 97c0-12 9-22 21-22h19c12 0 21 10 21 22v3h-61z" fill="#F4F6F8"/>
+    <path d="M108 105h68l-7 55c-1 9-8 15-17 15h-21c-9 0-16-6-17-15z" fill="#FFB020"/>
+    <path d="M176 113h11c12 0 19 8 19 19s-7 20-19 20h-14" fill="none" stroke="#F4F6F8" stroke-width="8" stroke-linecap="round"/>
+    <path d="M126 64c-7-10 9-14 2-26M151 64c-7-10 9-14 2-26" fill="none" stroke="#AAB4BE" stroke-width="4" stroke-linecap="round"/>
+    <text x="142" y="198" text-anchor="middle" fill="#AAB4BE" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1.6">THANKS FOR THE SUPPORT</text>
+  </g>
+</svg>
