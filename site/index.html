@@ -24,6 +24,7 @@
     <a class="brand" href="/" aria-label="browserdock home"><img src="/logo.svg" alt="browserdock" width="170" height="34"></a>
     <nav aria-label="Main">
       <a href="https://github.com/browserdock/browserdock/tree/main/docs#readme">Docs</a>
+      <a href="#install">Install</a>
       <a href="#browserbase">Browserbase API</a>
       <a href="#self-host">Self-host</a>
       <a class="gh" href="https://github.com/browserdock/browserdock"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
@@ -38,11 +39,12 @@
     <h1 class="intro" style="--i:1">Your agents get real browsers.<br><span>You get to watch.</span></h1>
     <p class="lede intro" style="--i:2">browserdock runs Chromium sessions on your laptop or your own servers. Agents drive them over MCP, the Browserbase API, Playwright, Puppeteer or Selenium, and every click shows up live, as it happens.</p>
     <div class="cta intro" style="--i:3">
-      <button class="cmd" type="button" data-copy="npx browserdock --open" aria-label="Copy install command">
-        <span class="prompt" aria-hidden="true">$</span><code>npx browserdock --open</code><span class="copy-state" aria-live="polite">Copy</span>
+      <button class="cmd" type="button" data-copy="curl -fsSL https://browserdock.io/install.sh | sh" aria-label="Copy the browserdock installer command">
+        <span class="prompt" aria-hidden="true">$</span><code>curl browserdock.io/install.sh | sh</code><span class="copy-state" aria-live="polite">Copy</span>
       </button>
       <a class="btn" href="https://github.com/browserdock/browserdock">Star on GitHub</a>
     </div>
+    <p class="install-note intro" style="--i:4">Node.js 20+ required · <a href="/install.sh" download>macOS / Linux installer</a> · <a href="/install.ps1" download>Windows PowerShell installer</a></p>
   </section>
 
   <section class="wall-wrap wrap" aria-label="What the browserdock app shows while agents work">
@@ -143,11 +145,12 @@
     <p class="eyebrow">Run it anywhere</p>
     <h2>Your laptop today. Your cluster when you need it.</h2>
     <div class="runs">
-      <figure class="code run"><figcaption>On your machine</figcaption><pre><code>npx browserdock --open
+      <figure class="code run" id="install"><figcaption>On your machine · Node.js 20+</figcaption><pre><code>curl -fsSL https://browserdock.io/install.sh | sh
+browserdock --open
 
 <span class="cm"># give Claude Code a browser</span>
 claude mcp add browserdock \
-  -- npx -y browserdock mcp</code></pre></figure>
+  -- browserdock mcp</code></pre></figure>
       <figure class="code run"><figcaption>On a server, with Docker</figcaption><pre><code>docker run -p 9700:9700 \
   -v browserdock-data:/data --shm-size 2g \
   -e BROWSERDOCK_ADMIN_TOKEN=… \
@@ -174,7 +177,7 @@ claude mcp add browserdock \
   <section class="section wrap closer">
     <h2>Give your agent a browser in one command.</h2>
     <div class="cta">
-      <button class="cmd" type="button" data-copy="npx browserdock --open" aria-label="Copy install command"><span class="prompt" aria-hidden="true">$</span><code>npx browserdock --open</code><span class="copy-state" aria-live="polite">Copy</span></button>
+      <button class="cmd" type="button" data-copy="curl -fsSL https://browserdock.io/install.sh | sh" aria-label="Copy the browserdock installer command"><span class="prompt" aria-hidden="true">$</span><code>curl browserdock.io/install.sh | sh</code><span class="copy-state" aria-live="polite">Copy</span></button>
       <a class="btn" href="https://github.com/browserdock/browserdock/tree/main/docs#readme">Read the docs</a>
     </div>
   </section>

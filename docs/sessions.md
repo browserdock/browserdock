@@ -60,4 +60,4 @@ Recordings capture screen frames, agent actions and page loads into `~/.browserd
 
 ## Extensions
 
-Upload a zipped unpacked extension (with `manifest.json`) from Settings, with `browserdock extension upload ext.zip`, or with `POST /v1/extensions`, then start a session with it. Extensions need Playwright's Chromium (`npx browserdock install`); in containers they always work.
+Upload a zipped unpacked extension (with `manifest.json`) from Settings, with `browserdock extension upload ext.zip`, or with `POST /v1/extensions`, then start a session with it. Extensions need Playwright's Chromium (`browserdock install`); in containers they always work.

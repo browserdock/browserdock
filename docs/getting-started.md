@@ -2,29 +2,34 @@
 
 ## Install
 
+Install the CLI from browserdock.io (Node.js 20+ and npm required):
+
 ```bash
-npx browserdock --open
+curl -fsSL https://browserdock.io/install.sh | sh
+browserdock --open
 ```
+
+On Windows, download and run [install.ps1](https://browserdock.io/install.ps1). Both installers fetch the CLI source from [browserdock/browserdock](https://github.com/browserdock/browserdock). Review [install.sh](https://browserdock.io/install.sh) or [install.ps1](https://browserdock.io/install.ps1) before running if you prefer.
 
 This starts the server on `http://127.0.0.1:9700` and opens the app. Node 20 or newer is required.
 
 browserdock drives Chromium through Playwright. It looks for a browser in this order:
 
 1. `BROWSERDOCK_EXECUTABLE`, if set
-2. Playwright's Chromium, if installed (`npx browserdock install`)
+2. Playwright's Chromium, if installed (`browserdock install`)
 3. Google Chrome, Chromium, Edge or Brave installed on the machine
 
-Run `npx browserdock install` once if you want extensions (branded Chrome no longer loads unpacked extensions) or Stagehand, which loads its own extension.
+Run `browserdock install` once if you want extensions (branded Chrome no longer loads unpacked extensions) or Stagehand, which loads its own extension.
 
 ## Your first session
 
 From the CLI:
 
 ```bash
-npx browserdock open news.ycombinator.com   # starts the "default" session if needed
-npx browserdock snapshot                    # interactive elements with refs like e12
-npx browserdock click e12
-npx browserdock text --max 2000
+browserdock open news.ycombinator.com   # starts the "default" session if needed
+browserdock snapshot                    # interactive elements with refs like e12
+browserdock click e12
+browserdock text --max 2000
 ```
 
 From code, with the Browserbase SDK (see [Browserbase compatibility](browserbase.md)):
@@ -43,8 +48,8 @@ await page.goto("https://example.com");
 Or straight from Playwright, without the SDK:
 
 ```bash
-npx browserdock start --id scraper --headless
-npx browserdock connect scraper     # prints ws://127.0.0.1:9700/cdp/scraper?signingKey=…
+browserdock start --id scraper --headless
+browserdock connect scraper     # prints ws://127.0.0.1:9700/cdp/scraper?signingKey=…
 ```
 
 ## The app

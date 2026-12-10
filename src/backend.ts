@@ -81,7 +81,7 @@ export class RemoteBackend implements Backend {
         body: body === undefined ? undefined : JSON.stringify(body),
       });
     } catch {
-      throw new Error(`browserdock server is not reachable at ${this.base}. Start it with \`npx browserdock serve\`.`);
+      throw new Error(`browserdock server is not reachable at ${this.base}. Start it with \`browserdock serve\`.`);
     }
     const text = await res.text();
     let json: any = null;

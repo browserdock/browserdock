@@ -30,15 +30,18 @@ flowchart LR
 ## Quick start
 
 ```bash
-npx browserdock --open
+curl -fsSL https://browserdock.io/install.sh | sh
+browserdock --open
 ```
 
-That starts the server at `http://127.0.0.1:9700` and opens the app. browserdock uses Playwright's Chromium if installed (`npx browserdock install`), otherwise Chrome, Chromium, Edge or Brave.
+This downloads the official installer from browserdock.io, which installs the CLI from this public GitHub repository. It needs Node.js 20+ and npm. Windows users can download [install.ps1](https://browserdock.io/install.ps1). To inspect the installer first, download [install.sh](https://browserdock.io/install.sh) or [install.ps1](https://browserdock.io/install.ps1) before running it.
+
+`browserdock --open` starts the server at `http://127.0.0.1:9700` and opens the app. browserdock uses Playwright's Chromium if installed (`browserdock install`), otherwise Chrome, Chromium, Edge or Brave.
 
 **Give your agent a browser:**
 
 ```bash
-claude mcp add browserdock -- npx -y browserdock mcp
+claude mcp add browserdock -- browserdock mcp
 ```
 
 **Or move Browserbase code over:**
@@ -98,8 +101,8 @@ Browserbase is a hosted service: managed residential proxies in many countries, 
 
 ```bash
 npm install
-npx browserdock install          # Playwright's Chromium (extensions, Stagehand)
 npm run build
+node dist/cli.js install         # Playwright's Chromium (extensions, Stagehand)
 npm test
 ```
 

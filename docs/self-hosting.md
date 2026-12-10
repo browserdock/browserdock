@@ -3,7 +3,7 @@
 ## On a server
 
 ```bash
-npx browserdock serve --remote --public-url https://browsers.example.com
+browserdock serve --remote --public-url https://browsers.example.com
 ```
 
 `--remote` binds `0.0.0.0`, runs sessions headless, requires a token for everything, stops idle sessions after 30 minutes, and only lets agents upload files sent through the API (not files from the server's disk). On first start it prints an admin token; set `BROWSERDOCK_ADMIN_TOKEN` (16+ characters) to choose it yourself.

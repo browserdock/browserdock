@@ -2,7 +2,7 @@
 // "accept" on common cookie banners, and can do it automatically after every
 // navigation. It also shows a policy hook that blocks a domain.
 //
-//   npx browserdock serve --plugin ./examples/plugins/cookie-banners.mjs
+//   browserdock serve --plugin ./examples/plugins/cookie-banners.mjs
 //   or copy this file into ~/.browserdock/plugins/
 
 const BUTTONS = [

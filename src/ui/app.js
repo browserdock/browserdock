@@ -1003,7 +1003,7 @@ function settingsView(main) {
   const info = state.info;
   const origin = location.origin;
   const codeBlock = (text) => h("div", { class: "code" }, text, h("button", { class: "btn ghost icon sm copy", "aria-label": "Copy", onclick: () => copy(text) }, icon("copy", 14)));
-  const stdioJson = JSON.stringify({ mcpServers: { browserdock: info.auth ? { command: "npx", args: ["-y", "browserdock", "--url", origin, "mcp"], env: { BROWSERDOCK_TOKEN: "<token>" } } : { command: "npx", args: ["-y", "browserdock", "mcp"] } } }, null, 2);
+  const stdioJson = JSON.stringify({ mcpServers: { browserdock: info.auth ? { command: "browserdock", args: ["--url", origin, "mcp"], env: { BROWSERDOCK_TOKEN: "<token>" } } : { command: "browserdock", args: ["mcp"] } } }, null, 2);
   const tokensBox = h("div");
   const sharesBox = h("div");
   const extBox = h("div", { class: "box-body", style: "display:grid;gap:12px" });
@@ -1026,7 +1026,7 @@ BROWSERBASE_PROJECT_ID=default`;
     h("div", { class: "stack" },
       h("section", { class: "box" }, h("div", { class: "box-head" }, h("h3", null, "Connect an agent")),
         h("div", { class: "box-body", style: "display:grid;gap:14px" },
-          h("div", { class: "field" }, h("span", null, "Claude Code"), codeBlock(info.auth ? `claude mcp add browserdock -e BROWSERDOCK_TOKEN=<token> -- npx -y browserdock --url ${origin} mcp` : "claude mcp add browserdock -- npx -y browserdock mcp")),
+          h("div", { class: "field" }, h("span", null, "Claude Code"), codeBlock(info.auth ? `claude mcp add browserdock -e BROWSERDOCK_TOKEN=<token> -- browserdock --url ${origin} mcp` : "claude mcp add browserdock -- browserdock mcp")),
           h("div", { class: "field" }, h("span", null, "Claude Desktop, Cursor, Windsurf and other MCP clients"), codeBlock(stdioJson)),
           h("div", { class: "field" }, h("span", null, "MCP over HTTP (Streamable HTTP)"), codeBlock(info.mcpUrl),
             info.auth ? h("small", null, "Send Authorization: Bearer <token>.") : null))),

@@ -1,9 +1,11 @@
 # Connect an agent (MCP)
 
+Install browserdock from its official installer first: `curl -fsSL https://browserdock.io/install.sh | sh`. It installs the CLI from [the public GitHub repo](https://github.com/browserdock/browserdock) and needs Node.js 20+ and npm. Windows users can download [install.ps1](https://browserdock.io/install.ps1).
+
 **Claude Code**
 
 ```bash
-claude mcp add browserdock -- npx -y browserdock mcp
+claude mcp add browserdock -- browserdock mcp
 ```
 
 **Claude Desktop, Cursor, Windsurf and other MCP clients**
@@ -11,7 +13,7 @@ claude mcp add browserdock -- npx -y browserdock mcp
 ```json
 {
   "mcpServers": {
-    "browserdock": { "command": "npx", "args": ["-y", "browserdock", "mcp"] }
+    "browserdock": { "command": "browserdock", "args": ["mcp"] }
   }
 }
 ```
@@ -20,7 +22,7 @@ claude mcp add browserdock -- npx -y browserdock mcp
 
 **MCP over HTTP** (Streamable HTTP): `http://127.0.0.1:9700/mcp`. With auth on, send `Authorization: Bearer <token>`.
 
-**Remote server**: `npx -y browserdock --url https://browsers.example.com mcp` with `BROWSERDOCK_TOKEN` set.
+**Remote server**: `browserdock --url https://browsers.example.com mcp` with `BROWSERDOCK_TOKEN` set.
 
 ## Tools
 

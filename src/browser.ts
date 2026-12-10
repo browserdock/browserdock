@@ -43,10 +43,10 @@ export function resolveBrowser(opts: { needExtensions?: boolean } = {}): Browser
   }
   if (opts.needExtensions) {
     throw new Error(
-      "Extensions need Chromium: branded Chrome no longer loads unpacked extensions. Run `npx browserdock install` to download Chromium.",
+      "Extensions need Chromium: branded Chrome no longer loads unpacked extensions. Run `browserdock install` to download Chromium.",
     );
   }
   throw new Error(
-    "No Chromium-based browser found. Run `npx browserdock install` to download Chromium, or set BROWSERDOCK_EXECUTABLE.",
+    "No Chromium-based browser found. Run `browserdock install` to download Chromium, or set BROWSERDOCK_EXECUTABLE.",
   );
 }

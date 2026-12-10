@@ -132,7 +132,7 @@ addLimitOptions(serve).action(async (opts) => {
     log.info(
       `${c.bold("browserdock")} ${VERSION} ready ${c.dim(`(${auth ? "auth on" : "local only, no auth"} · profiles in ${PROFILES_DIR})`)}`,
     );
-    log.info(c.dim(`connect an agent: npx browserdock mcp  ·  or POST ${daemon.viewerUrl}mcp`));
+    log.info(c.dim(`connect an agent: browserdock mcp  ·  or POST ${daemon.viewerUrl}mcp`));
     if (opts.open) openInBrowser(daemon.viewerUrl);
     onShutdown(async () => {
       await manager.closeAll();
@@ -214,7 +214,7 @@ function client() {
 
 async function ensureServer() {
   if (!(await probe(serverUrl()))) {
-    fail(`browserdock is not running at ${serverUrl()}. Start it in another terminal with: npx browserdock serve`);
+    fail(`browserdock is not running at ${serverUrl()}. Start it in another terminal with: browserdock serve`);
   }
 }
 

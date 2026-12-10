@@ -70,7 +70,7 @@ await page.goto("https://example.com");
 await stagehand.act("click the first link");
 ```
 
-Stagehand uploads its own Chrome extension when it creates a session, so the server needs Playwright's Chromium (`npx browserdock install`). Branded Google Chrome refuses unpacked extensions.
+Stagehand uploads its own Chrome extension when it creates a session, so the server needs Playwright's Chromium (`browserdock install`). Branded Google Chrome refuses unpacked extensions.
 
 ## Selenium
 
