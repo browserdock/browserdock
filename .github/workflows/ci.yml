@@ -1,0 +1,51 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm run build
+      - name: Tests (core, team, features, Browserbase compatibility, containers)
+        run: npm test
+        env:
+          BROWSERDOCK_SEARCH_PROVIDER: duckduckgo
+
+  chart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - run: helm lint charts/browserdock
+      - run: helm template t charts/browserdock --set ingress.enabled=true > /dev/null
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm run build
+      - run: docker build -t browserdock:ci .
+      - name: Smoke test the image
+        run: |
+          docker run -d --name bd -p 9700:9700 -e BROWSERDOCK_ADMIN_TOKEN=ci-admin-token-0123456789 browserdock:ci
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:9700/api/health && break; sleep 1; done
+          curl -fs -H "x-bb-api-key: ci-admin-token-0123456789" -H "content-type: application/json" \
+            -d '{"projectId":"default"}' http://127.0.0.1:9700/v1/sessions | tee /tmp/s.json
+          grep -q connectUrl /tmp/s.json
+          docker logs bd

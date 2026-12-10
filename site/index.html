@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>browserdock: real browsers for your AI agents, on machines you own</title>
+<meta name="description" content="Open-source browser infrastructure for AI agents. Run Chromium sessions locally or on your servers, drive them over MCP or the Browserbase API, and watch every action live.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="browserdock">
+<meta property="og:description" content="Your agents get real browsers. You get to watch. Open-source, self-hosted, Browserbase-compatible.">
+<meta property="og:image" content="https://browserdock.io/og.png">
+<meta property="og:url" content="https://browserdock.io">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EEF1F4">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script>try{sessionStorage.getItem("bd-intro")?document.documentElement.classList.add("seen"):sessionStorage.setItem("bd-intro","1")}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="/" aria-label="browserdock home"><img src="/logo.svg" alt="browserdock" width="170" height="34"></a>
+    <nav aria-label="Main">
+      <a href="https://github.com/browserdock/browserdock/tree/main/docs#readme">Docs</a>
+      <a href="#browserbase">Browserbase API</a>
+      <a href="#self-host">Self-host</a>
+      <a class="gh" href="https://github.com/browserdock/browserdock"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+      <a class="coffee" href="https://buymeacoffee.com/jessin"><img src="/buymeacoffee.svg" alt="" width="16" height="16">Buy me a coffee</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <p class="eyebrow intro" style="--i:0"><span class="tally-dot" aria-hidden="true"></span>Open source · MIT · Browserbase-compatible</p>
+    <h1 class="intro" style="--i:1">Your agents get real browsers.<br><span>You get to watch.</span></h1>
+    <p class="lede intro" style="--i:2">browserdock runs Chromium sessions on your laptop or your own servers. Agents drive them over MCP, the Browserbase API, Playwright, Puppeteer or Selenium, and every click shows up live, as it happens.</p>
+    <div class="cta intro" style="--i:3">
+      <button class="cmd" type="button" data-copy="npx browserdock --open" aria-label="Copy install command">
+        <span class="prompt" aria-hidden="true">$</span><code>npx browserdock --open</code><span class="copy-state" aria-live="polite">Copy</span>
+      </button>
+      <a class="btn" href="https://github.com/browserdock/browserdock">Star on GitHub</a>
+    </div>
+  </section>
+
+  <section class="wall-wrap wrap" aria-label="What the browserdock app shows while agents work">
+    <div class="wall" id="wall" role="img" aria-label="Four browser sessions on a monitor wall. One is on air: an agent searches, clicks and reads, and each action appears in the activity log.">
+      <div class="wall-bar">
+        <img src="/glyph-on-dark.svg" alt="" width="18" height="18">
+        <span class="wall-title">browserdock</span>
+        <span class="wall-meta"><b id="wallCount">4</b> sessions · <span class="on-air-label"><i></i>agent acting</span></span>
+      </div>
+      <div class="wall-grid">
+        <div class="tiles">
+          <figure class="tile" data-tile="0">
+            <div class="screen">
+              <div class="chrome"><i></i><i></i><i></i><span class="url">shop.example/checkout</span></div>
+              <div class="page page-shop"><div class="b w70"></div><div class="b w40"></div><div class="card-row"><div></div><div></div><div></div></div><div class="pill"></div></div>
+              <div class="cursor" aria-hidden="true"></div>
+            </div>
+            <figcaption><span class="tl"></span>checkout-test<em>Playwright</em></figcaption>
+          </figure>
+          <figure class="tile" data-tile="1">
+            <div class="screen">
+              <div class="chrome"><i></i><i></i><i></i><span class="url">en.wikipedia.org/wiki/…</span></div>
+              <div class="page page-wiki"><div class="search"><span class="typed"></span></div><div class="b w80"></div><div class="b w95"></div><div class="b w90"></div><div class="b w60"></div><div class="b w85"></div></div>
+              <div class="cursor" aria-hidden="true"></div>
+            </div>
+            <figcaption><span class="tl"></span>research<em>Claude · MCP</em></figcaption>
+          </figure>
+          <figure class="tile" data-tile="2">
+            <div class="screen">
+              <div class="chrome"><i></i><i></i><i></i><span class="url">news.ycombinator.com</span></div>
+              <div class="page page-list"><div class="li"></div><div class="li"></div><div class="li"></div><div class="li"></div><div class="li"></div><div class="li"></div></div>
+              <div class="cursor" aria-hidden="true"></div>
+            </div>
+            <figcaption><span class="tl"></span>lead-scrape<em>Stagehand</em></figcaption>
+          </figure>
+          <figure class="tile" data-tile="3">
+            <div class="screen">
+              <div class="chrome"><i></i><i></i><i></i><span class="url">app.example/login</span></div>
+              <div class="page page-login"><div class="field"></div><div class="field"></div><div class="pill"></div><div class="captcha"><span></span>I'm not a robot</div></div>
+              <div class="cursor" aria-hidden="true"></div>
+            </div>
+            <figcaption><span class="tl"></span>login-flow<em>Selenium</em></figcaption>
+          </figure>
+        </div>
+        <aside class="log" aria-hidden="true">
+          <div class="log-head">Activity</div>
+          <ol id="log"></ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="browserbase">
+    <div class="split">
+      <div>
+        <p class="eyebrow">Browserbase API</p>
+        <h2>Already wrote it for Browserbase? Change one line.</h2>
+        <p>browserdock serves the same <code>/v1</code> API: sessions, contexts, extensions, uploads, downloads, logs, recordings, debug URLs, fetch and search. Connect URLs work with <code>connectOverCDP</code>, and every session has a Selenium endpoint.</p>
+        <p>Or skip the edit: set <code>BROWSERBASE_BASE_URL=http://localhost:9700</code> and the SDK and Stagehand pick it up.</p>
+        <p class="fine">Every client below runs against a real browserdock server in the test suite, not a mock.</p>
+      </div>
+      <figure class="code diff">
+        <figcaption>agent.ts</figcaption>
+<pre><code><span class="ctx">import Browserbase from "@browserbasehq/sdk";</span><span class="ctx">import { chromium } from "playwright-core";</span><span class="ctx"> </span><span class="del">const bb = new Browserbase();</span><span class="add">const bb = new Browserbase({ baseURL: "http://localhost:9700" });</span><span class="ctx"> </span><span class="ctx">const session = await bb.sessions.create({ projectId: "default" });</span><span class="ctx">const browser = await chromium.connectOverCDP(session.connectUrl);</span><span class="ctx">await browser.contexts()[0].pages()[0].goto("https://example.com");</span></code></pre>
+      </figure>
+    </div>
+    <ul class="clients" aria-label="Tested clients">
+      <li><b>Browserbase SDK</b><span>Node and Python</span></li>
+      <li><b>Stagehand 4</b><span>launch and connect</span></li>
+      <li><b>Playwright</b><span>connectOverCDP</span></li>
+      <li><b>Puppeteer</b><span>connect</span></li>
+      <li><b>Selenium</b><span>WebDriver endpoint</span></li>
+      <li><b>MCP</b><span>stdio and HTTP</span></li>
+    </ul>
+  </section>
+
+  <section class="section wrap" id="features">
+    <p class="eyebrow">What's in the box</p>
+    <h2>Everything a hosted browser service gives you, minus the meter.</h2>
+    <div class="spec" role="table" aria-label="Features">
+      <div class="spec-row spec-head" role="row"><span role="columnheader">Feature</span><span role="columnheader">What it does</span><span role="columnheader">Checked by</span></div>
+      <div class="spec-row" role="row"><span role="cell">Live view</span><span role="cell">Every session streams to the app. Take control to sign in or fix something by hand; teammates see who is driving.</span><span role="cell"><code>e2e</code> · <code>team</code></span></div>
+      <div class="spec-row" role="row"><span role="cell">Inspector</span><span role="cell">Agent actions with timings, network requests and rules, console output, downloads, connect URLs.</span><span role="cell"><code>e2e</code> · <code>features</code></span></div>
+      <div class="spec-row" role="row"><span role="cell">Stealth</span><span role="cell">No automation flags, a clean user agent and client hints, <code>navigator.webdriver</code> false, realistic <code>window.chrome</code>, plugins and WebGL.</span><span role="cell"><code>features</code></span></div>
+      <div class="spec-row" role="row"><span role="cell">CAPTCHAs</span><span role="cell">reCAPTCHA, hCaptcha, Turnstile and image CAPTCHAs through CapSolver or 2Captcha, solved and submitted automatically.</span><span role="cell"><code>features</code></span></div>
+      <div class="spec-row" role="row"><span role="cell">Identity</span><span role="cell">Proxies with auth, user agent, locale, timezone, geolocation, viewport and Chrome extensions per session.</span><span role="cell"><code>features</code> · <code>compat</code></span></div>
+      <div class="spec-row" role="row"><span role="cell">Profiles</span><span role="cell">Keep cookies and logins between sessions, or start clean every time. Browserbase contexts map onto them.</span><span role="cell"><code>compat</code> · <code>container</code></span></div>
+      <div class="spec-row" role="row"><span role="cell">Guardrails</span><span role="cell">Ad and tracker blocking, allowed-domain lists, and plugin hooks that can veto any action.</span><span role="cell"><code>features</code> · <code>e2e</code></span></div>
+      <div class="spec-row" role="row"><span role="cell">Recordings</span><span role="cell">Replay a session next to its action timeline, or export it as an MP4.</span><span role="cell"><code>e2e</code> · <code>features</code></span></div>
+      <div class="spec-row" role="row"><span role="cell">Isolation</span><span role="cell">Each session in its own Docker container, optionally under gVisor or Kata on Linux.</span><span role="cell"><code>container</code></span></div>
+      <div class="spec-row" role="row"><span role="cell">Limits</span><span role="cell">Concurrency cap with a queue, idle and hard timeouts, keepAlive, a per-session memory ceiling.</span><span role="cell"><code>features</code> · <code>compat</code></span></div>
+      <div class="spec-row" role="row"><span role="cell">Teams</span><span role="cell">Viewer, operator and admin tokens, share links for one session, signing keys for CDP.</span><span role="cell"><code>team</code></span></div>
+      <div class="spec-row" role="row"><span role="cell">Web tools</span><span role="cell">Search the web and fetch pages as Markdown without opening a session.</span><span role="cell"><code>features</code></span></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="self-host">
+    <p class="eyebrow">Run it anywhere</p>
+    <h2>Your laptop today. Your cluster when you need it.</h2>
+    <div class="runs">
+      <figure class="code run"><figcaption>On your machine</figcaption><pre><code>npx browserdock --open
+
+<span class="cm"># give Claude Code a browser</span>
+claude mcp add browserdock \
+  -- npx -y browserdock mcp</code></pre></figure>
+      <figure class="code run"><figcaption>On a server, with Docker</figcaption><pre><code>docker run -p 9700:9700 \
+  -v browserdock-data:/data --shm-size 2g \
+  -e BROWSERDOCK_ADMIN_TOKEN=… \
+  ghcr.io/browserdock/browserdock</code></pre></figure>
+      <figure class="code run"><figcaption>On Kubernetes</figcaption><pre><code>helm install browserdock \
+  oci://ghcr.io/browserdock/charts/browserdock \
+  --set publicUrl=https://browsers.acme.dev</code></pre></figure>
+    </div>
+  </section>
+
+  <section class="section wrap honest">
+    <div class="split">
+      <div>
+        <p class="eyebrow">Hosted or self-hosted</p>
+        <h2>When to use what.</h2>
+      </div>
+      <div class="compare">
+        <div><h3>Pick browserdock when</h3><ul><li>you want to build and debug agents locally, offline, for free</li><li>cookies, logins and page data must stay on your network</li><li>you run enough browser-hours that a meter hurts</li><li>you want to read, change or extend the code</li></ul></div>
+        <div><h3>Pick a hosted service when</h3><ul><li>you need managed residential proxies in many countries</li><li>you'd rather not run servers at all</li><li>you need a vendor's compliance certifications</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap closer">
+    <h2>Give your agent a browser in one command.</h2>
+    <div class="cta">
+      <button class="cmd" type="button" data-copy="npx browserdock --open" aria-label="Copy install command"><span class="prompt" aria-hidden="true">$</span><code>npx browserdock --open</code><span class="copy-state" aria-live="polite">Copy</span></button>
+      <a class="btn" href="https://github.com/browserdock/browserdock/tree/main/docs#readme">Read the docs</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div class="foot-brand"><img src="/logo.svg" alt="browserdock" width="140" height="28"><p>MIT licensed. Built by Jessin.</p></div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/browserdock/browserdock">GitHub</a>
+      <a href="https://github.com/browserdock/browserdock/tree/main/docs#readme">Docs</a>
+      <a href="https://www.npmjs.com/package/browserdock">npm</a>
+      <a href="https://github.com/browserdock/browserdock/issues">Issues</a>
+    </nav>
+    <a class="coffee-card" href="https://buymeacoffee.com/jessin">
+      <span class="cup" aria-hidden="true"><img src="/buymeacoffee.svg" alt="" width="22" height="22"></span>
+      <span><b>Saved you a cloud bill?</b><small>Buy me a coffee</small></span>
+    </a>
+  </div>
+</footer>
+<script src="/main.js" defer></script>
+</body>
+</html>

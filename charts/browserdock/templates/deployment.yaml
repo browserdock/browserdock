@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "browserdock.fullname" . }}
+  labels: {{- include "browserdock.labels" . | nindent 4 }}
+spec:
+  replicas: 1   # sessions live in this pod's memory; scale up with more releases, not replicas
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: {{- include "browserdock.selector" . | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "browserdock.selector" . | nindent 8 }}
+    spec:
+      securityContext: {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: browserdock
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext: {{- toYaml .Values.securityContext | nindent 12 }}
+          args:
+            - node
+            - dist/cli.js
+            - serve
+            - --remote
+            - --port
+            - "9700"
+            - --max-sessions
+            - {{ .Values.limits.maxSessions | quote }}
+            - --idle-timeout
+            - {{ .Values.limits.idleTimeoutSeconds | quote }}
+            {{- if .Values.limits.sessionTimeoutSeconds }}
+            - --session-timeout
+            - {{ .Values.limits.sessionTimeoutSeconds | quote }}
+            {{- end }}
+            {{- if .Values.limits.maxSessionMemoryMB }}
+            - --max-session-memory
+            - {{ .Values.limits.maxSessionMemoryMB | quote }}
+            {{- end }}
+            {{- with .Values.publicUrl }}
+            - --public-url
+            - {{ . | quote }}
+            {{- end }}
+          env:
+            - name: BROWSERDOCK_HOME
+              value: /data
+            - name: BROWSERDOCK_ADMIN_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "browserdock.secretName" . }}
+                  key: admin-token
+            {{- range $k, $v := .Values.env }}
+            - name: {{ $k }}
+              value: {{ $v | quote }}
+            {{- end }}
+          {{- with .Values.envFrom }}
+          envFrom: {{- toYaml . | nindent 12 }}
+          {{- end }}
+          ports:
+            - name: http
+              containerPort: 9700
+          readinessProbe:
+            httpGet: { path: /api/health, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /api/health, port: http }
+            initialDelaySeconds: 20
+            periodSeconds: 30
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - { name: data, mountPath: /data }
+            - { name: shm, mountPath: /dev/shm }
+      volumes:
+        - name: data
+          {{- if .Values.persistence.enabled }}
+          persistentVolumeClaim:
+            claimName: {{ include "browserdock.fullname" . }}
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: {{ .Values.shmSizeLimit }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity: {{- toYaml . | nindent 8 }}
+      {{- end }}

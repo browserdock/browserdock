@@ -1,0 +1,11 @@
+export { SessionManager, Session } from "./session.js";
+export type { SessionInfo, SessionOptions, ActionLogEntry, NetworkEntry, DownloadEntry, TabInfo } from "./session.js";
+export { ACTIONS, listActions, registerAction } from "./actions.js";
+export type { ActionName, ActionResult, ActionDef } from "./actions.js";
+export { LocalBackend, RemoteBackend } from "./backend.js";
+export type { Backend } from "./backend.js";
+export { createMcpServer } from "./mcp.js";
+export { startDaemon } from "./server.js";
+export { definePlugin, loadPlugin } from "./plugins.js";
+export type { Plugin, PluginAction } from "./plugins.js";
+export type { Hooks } from "./hooks.js";

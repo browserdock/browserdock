@@ -1,0 +1,10 @@
+apiVersion: v2
+name: browserdock
+description: Self-hosted browser runtime for AI agents (MCP, Browserbase-compatible API, live viewer)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords: [browser, playwright, mcp, agents, browserbase]
+home: https://browserdock.io
+sources: [https://github.com/browserdock/browserdock]
+icon: https://browserdock.io/favicon.svg

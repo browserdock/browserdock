@@ -1,0 +1,18 @@
+browserdock is starting.
+
+Admin token:
+  kubectl get secret {{ include "browserdock.secretName" . }} -n {{ .Release.Namespace }} -o jsonpath='{.data.admin-token}' | base64 -d
+
+{{- if .Values.ingress.enabled }}
+Open: http{{ if .Values.ingress.tls }}s{{ end }}://{{ (index .Values.ingress.hosts 0).host }}/
+{{- else }}
+Open locally:
+  kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "browserdock.fullname" . }} 9700:{{ .Values.service.port }}
+  then http://127.0.0.1:9700/
+{{- end }}
+
+Browserbase SDKs: BROWSERBASE_BASE_URL=<that URL>, BROWSERBASE_API_KEY=<a token>, BROWSERBASE_PROJECT_ID=default
+{{- if not .Values.publicUrl }}
+
+Set publicUrl so connect URLs and share links point at the address clients use.
+{{- end }}

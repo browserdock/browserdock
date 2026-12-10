@@ -1,0 +1,72 @@
+{
+  "name": "browserdock",
+  "version": "0.1.0",
+  "description": "Open-source browser infrastructure for AI agents: MCP server, Browserbase-compatible API, CDP/Selenium endpoints, live viewer, stealth, CAPTCHA solving and container isolation.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc && rm -rf dist/ui && cp -R src/ui dist/ui && chmod +x dist/cli.js",
+    "dev": "tsc --watch",
+    "start": "node dist/cli.js serve",
+    "prepublishOnly": "npm run build",
+    "test": "node test/e2e.mjs && node test/team.mjs && node test/features.mjs && node test/compat.mjs && node test/container.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "browser",
+    "agent",
+    "playwright",
+    "puppeteer",
+    "selenium",
+    "browserbase",
+    "stagehand",
+    "headless",
+    "automation",
+    "cdp"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "commander": "^15.1.0",
+    "playwright-core": "^1.65.2",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@browserbasehq/sdk": "^2.30.0",
+    "@browserbasehq/stagehand": "^4.5.0",
+    "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
+    "puppeteer-core": "^26.1.0",
+    "selenium-webdriver": "^4.51.0",
+    "typescript": "^7.0.2"
+  },
+  "bin": {
+    "browserdock": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "docs",
+    "Dockerfile",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "types": "dist/index.d.ts",
+  "homepage": "https://browserdock.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/browserdock/browserdock.git"
+  },
+  "bugs": {
+    "url": "https://github.com/browserdock/browserdock/issues"
+  },
+  "funding": "https://buymeacoffee.com/jessin"
+}

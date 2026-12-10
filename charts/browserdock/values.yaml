@@ -1,0 +1,63 @@
+image:
+  repository: ghcr.io/browserdock/browserdock
+  tag: ""            # defaults to the chart appVersion
+  pullPolicy: IfNotPresent
+
+# Public URL users and SDKs reach the server on (used for connect URLs and share links).
+publicUrl: ""
+
+# Admin token. Leave empty to generate one (stored in the Secret below and printed in NOTES).
+adminToken: ""
+existingSecret: ""   # use your own Secret with key "admin-token" instead
+
+limits:
+  maxSessions: 10
+  idleTimeoutSeconds: 1800
+  sessionTimeoutSeconds: 0     # 0 = unlimited
+  maxSessionMemoryMB: 0        # 0 = no watchdog
+
+# Extra environment, e.g. BROWSERDOCK_PROXY, BROWSERDOCK_CAPTCHA_PROVIDER, BROWSERDOCK_SEARCH_PROVIDER
+env: {}
+# Environment from existing Secrets, e.g. captcha / search API keys
+envFrom: []
+
+persistence:
+  enabled: true
+  size: 10Gi
+  storageClass: ""
+  accessMode: ReadWriteOnce
+
+service:
+  type: ClusterIP
+  port: 9700
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  # WebSockets (live view, CDP) need long timeouts, e.g. for ingress-nginx:
+  #   nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+  #   nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+  #   nginx.ingress.kubernetes.io/proxy-body-size: "200m"
+  hosts:
+    - host: browserdock.example.com
+      paths: ["/"]
+  tls: []
+
+resources:
+  requests: { cpu: "1", memory: 2Gi }
+  limits: { memory: 8Gi }
+
+# Chromium needs a large /dev/shm
+shmSizeLimit: 2Gi
+
+podSecurityContext:
+  fsGroup: 1001
+securityContext:
+  runAsUser: 1001
+  runAsNonRoot: true
+  allowPrivilegeEscalation: false
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
